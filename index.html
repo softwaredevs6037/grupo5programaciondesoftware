@@ -1,0 +1,660 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GRUPO 3</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Estilos CSS */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Arial', sans-serif;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            color: #000;
+            margin-bottom: 5px;
+        }
+
+        body {
+            background-color: #e5e7e8;
+            color: #555;
+            line-height: 1.6;
+        }
+
+        header {
+            background-color: #eeb0eb;
+            padding: 20px;
+            text-align: center;
+            border-bottom: 1px solid #1e177c;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        }
+
+        .subtitle {
+            letter-spacing: 5px;
+            font-size: 1rem;
+            color: #160404;
+            margin-bottom: 20px;
+        }
+
+        /* Navbar Responsive */
+        .navbar {
+            background-color: #fff;
+            overflow: hidden;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 20px;
+        }
+
+        .nav-links {
+            display: flex;
+        }
+
+        .navbar a {
+            display: block;
+            color: #333;
+            text-align: center;
+            padding: 18px 20px;
+            text-decoration: none;
+            font-weight: bold;
+            text-transform: uppercase;
+            font-size: 0.9rem;
+            transition: all 0.3s;
+        }
+
+        .navbar a:hover {
+            background-color: #c107d9;
+            color: #000;
+        }
+
+        .navbar a.active {
+            background-color: #c107d9;
+            color: #000;
+        }
+
+        .navbar .icon {
+            display: none;
+            color: #333;
+            font-size: 1.5rem;
+            padding: 14px 16px;
+            cursor: pointer;
+        }
+
+        .logo-mobile {
+            display: none;
+            font-size: 1.5rem;
+            font-weight: bold;
+            padding: 15px;
+            color: #000;
+        }
+
+        .discount-section {
+            background-color: #f0f0f0;
+            padding: 20px;
+            text-align: center;
+            margin: 20px 0;
+        }
+
+        .discount-container {
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .discount-column {
+            margin: 10px;
+        }
+
+        h3 {
+            font-size: 1.3rem;
+            margin-bottom: 10px;
+            color: #333;
+        }
+
+        .discount-column ul {
+            list-style-type: none;
+        }
+
+        .discount-column li {
+            margin: 5px 0;
+            font-weight: bold;
+        }
+
+        .products {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            padding: 20px;
+            background-color: #ee99db;
+            flex-wrap: wrap;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .product-card {
+            width: 320px;
+            border: 2px solid #290429;
+            border-radius: 12px;
+            padding: 20px;
+            text-align: center;
+            background-color: #fff;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s;
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+        }
+
+        .product-image {
+            width: 100%;
+            height: 200px;
+            border-radius: 8px;
+            object-fit: cover;
+            margin-bottom: 15px;
+            background-color: #f3f3f3;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #999;
+            font-style: italic;
+        }
+
+        .product-image img {
+            width: 100%;
+            /* ocupa todo el ancho del contenedor */
+            height: 100%;
+            /* se ajusta al alto del contenedor */
+            object-fit: cover;
+            /* recorta la imagen para que no se deforme */
+            border-radius: 8px;
+            /* esquinas redondeadas */
+            display: block;
+            /* elimina espacios extra debajo */
+        }
+
+        .product-title {
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+            color: #000;
+        }
+
+        .product-description {
+            color: #666;
+            margin-bottom: 15px;
+            font-size: 0.9rem;
+        }
+
+        .add-to-cart {
+            background-color: #000;
+            color: #fff;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+            margin: 15px 0;
+            width: 100%;
+            transition: background-color 0.3s;
+        }
+
+        .add-to-cart:hover {
+            background-color: #333;
+        }
+
+        .price {
+            font-weight: bold;
+            font-size: 1.2rem;
+            color: #000;
+        }
+
+        .old-price {
+            text-decoration: line-through;
+            color: #999;
+            font-size: 1rem;
+        }
+
+        .savings {
+            color: #e74c3c;
+            font-weight: bold;
+            font-size: 0.9rem;
+        }
+
+        hr {
+            border: none;
+            border-top: 1px solid #eee;
+            margin: 30px 0;
+        }
+
+        /* Secciones de contenido */
+        .content-section {
+            display: none;
+            padding: 40px 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .content-section.active {
+            display: block;
+            animation: fadeIn 0.5s;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+
+            to {
+                opacity: 1;
+            }
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 30px;
+            color: #333;
+            font-size: 2rem;
+        }
+
+        .section-content {
+            background: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        .about-card {
+            background: #f9f9f9;
+            padding: 20px;
+            border-radius: 8px;
+            text-align: center;
+        }
+
+        .about-card i {
+            font-size: 2.5rem;
+            color: #38107e;
+            margin-bottom: 15px;
+        }
+
+        .contact-info {
+            margin-bottom: 30px;
+        }
+
+        .contact-info p {
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+        }
+
+        .contact-info i {
+            margin-right: 10px;
+            color: #e8c0e8;
+        }
+
+        .contact-info .fa-map-marker-alt {
+            color: #3df5f8;
+        }
+
+        /* verde */
+        .contact-info .fa-phone {
+            color: #2980b9;
+        }
+
+        /* azul */
+        .contact-info .fa-envelope {
+            color: #3df5f8;
+        }
+
+        /* naranja */
+        .contact-info .fa-clock {
+            color: #8e44ad;
+        }
+
+        /* morado */
+
+        .contact-form {
+            background: #f9f9f9;
+            padding: 20px;
+            border-radius: 8px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+        }
+
+        .form-group textarea {
+            min-height: 100px;
+        }
+
+        .btn-submit {
+            background-color: #ef5cbe;
+            color: #fff;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: background-color 0.3s;
+        }
+
+        .btn-submit:hover {
+            background-color: #333;
+        }
+
+        /* Footer */
+        footer {
+            background-color: #eaa6ec;
+            color: #130205;
+            text-align: center;
+            padding: 20px;
+            margin-top: 40px;
+        }
+
+        /* Media Queries */
+        @media screen and (max-width: 768px) {
+            .navbar a:not(:first-child) {
+                display: none;
+            }
+
+            .navbar a.icon {
+                display: block;
+            }
+
+            .logo-mobile {
+                display: block;
+            }
+
+            .navbar.responsive {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .navbar.responsive .nav-links {
+                flex-direction: column;
+                width: 100%;
+            }
+
+            .navbar.responsive a {
+                display: block;
+                text-align: left;
+                width: 100%;
+            }
+
+            .products {
+                gap: 20px;
+                padding: 15px;
+            }
+
+            .product-card {
+                width: 100%;
+                max-width: 320px;
+            }
+        }
+
+        @media screen and (max-width: 480px) {
+            h1 {
+                font-size: 2rem;
+            }
+
+            .subtitle {
+                font-size: 0.9rem;
+                letter-spacing: 3px;
+            }
+
+            .navbar a {
+                padding: 14px 16px;
+                font-size: 0.8rem;
+            }
+
+            .section-title {
+                font-size: 1.5rem;
+            }
+
+            .section-content {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <h1><i>CABELLOS DE ORIGEN </i> </h1>
+        <div class="subtitle"> B O T A N I C O </div>
+    </header>
+
+    <nav class="navbar" id="myNavbar">
+        <div class="logo-mobile">GRANIFRESH</div>
+        <div class="nav-links">
+            <a href="#" class="nav-link active" data-section="inicio">Inicio</a>
+            <a href="#" class="nav-link" data-section="productos">Productos</a>
+            <a href="#" class="nav-link" data-section="contacto">Contacto</a>
+        </div>
+        <a href="javascript:void(0);" class="icon" onclick="toggleNavbar()">
+            <i class="fas fa-bars"></i>
+        </a>
+    </nav>
+
+    <section id="inicio" class="content-section active">
+        <div class="section-content">
+            <h2 class="section-title">Disfruta de un tratamiento espectacular para tu cabello.</h2>
+            <p> Descubre un tratamiento capilar que nutre, fortalece y revilitaliza tu cabello desde la raiz hasta las puntas, utilizando ingredientes BOTANICOS de la mas alta calidad.
+                <strong>sumergete </strong>en un mundo de bienestar general con nuestros tratamientos BOTANICOS, que convinan la sabiduria ansestral de la naturalezqa con la innovacion cientifica para brindarte resultados sorprendentes.  
+            </p>
+
+            <div class="discount-section">
+                <h3>¡PROMOCIONES ESPECIALES ESTA SEMANA!</h3>
+                <div class="discount-container">
+                    <div class="discount-column">
+                        <ul>
+                            <li>✅ Tratamiento Intensivo Plex Origen Botánico gratis en pedidos superiores a $150.000</li>
+                            <li>✅ Tu primera mascarilla al 50% en compras online</li>
+                        </ul>
+                    </div>
+                    <div class="discount-column">
+                        <ul>
+                            <li>✅ Evento de demostracion de nuevos tratamientos capilares BOTANICOS</li>
+                            <li>✅ Gana una secion de spa capilar BOTANICO al compartir tu experencia en redes sociales</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <h3>Nuestros Productos Estrella</h3>
+            <p>Explora nuestra seleccion de tratamientos capilares BOTANICOS:</p>
+            <ul>
+                <li><strong>Mascarilla revitalizante:</strong> con extractos de romero y menta para un cabello suave y brillante..</li>
+                <li><strong>acondicionador nutritivo:</strong>enrriquecido con aceites esencilaes de planta de romero y agacuate para fortalecer el cabello desde la raiz.</li>
+                <li><strong>shampoo equilibrante:</strong>con ingredientes naturales que limpia suavemente el cuero cabelludo.</li>
+            </ul>
+            <p>cada producto esta formulado con ingedientes <strong>BOTANICOS</strong> de origen sostenible.</p>
+
+        </div>
+    </section>
+</body>
+
+<!-- Sección de Productos -->
+<section id="productos" class="content-section">
+    <h2 class="section-title">Nuestros Productos</h2>
+    <div class="products">
+        <div class="product-card">
+            <div class="product-image">
+                <img src="RITUAL2.jpg" alt="Tratamiento Intensivo Plex Origen Botánico" />
+            </div>
+            <h3 class="product-title">Tratamiento Intensivo Plex Origen Botánico</h3>
+            <p class="product-description">Reduce el frizz, mejora la peinabilidad, sella las cutículas y restaura el brillo natural del cabello.</p>
+            <button class="add-to-cart">AÑADIR AL CARRITO</button>
+            <div class="price">$32,000 COP</div>
+
+
+        </div>
+
+        <div class="product-card">
+            <div class="product-image">
+                <img src="mascarilla ri.webp" alt="Mascarilla Bomba Botánica" />
+            </div>
+            <h3 class="product-title">Mascarilla Bomba Botánica</h3>
+            <p class="product-description">Es un excelente hidratante natural que evita la sequedad y la deshidratación Disminución de puntas abiertas en un 51%, reducción del frizz del 72%</p>
+            <button class="add-to-cart">AÑADIR AL CARRITO</button>
+            <div class="price">$35,000 COP</div>
+        </div>
+
+        <div class="product-card">
+            <div class="product-image">
+                <img src="Keratina_Ritual_Botanico_250ml.webp" alt="Keratina Origen Botánico" />
+            </div>
+            <h3 class="product-title">Keratina Origen Botánico</h3>
+            <p class="product-description">Resultados duraderos de hasta 5 meses, reducción del uso de herramientas térmicas, estimulación del crecimiento capilar y una melena que permanece perfecta incluso recién salida de la ducha.</p>
+            <button class="add-to-cart">AÑADIR AL CARRITO</button>
+            <div class="price">$65,000 COP</div>
+
+        </div>
+
+    </div>
+</section>
+
+
+
+<!-- Sección de Contacto -->
+<section id="contacto" class="content-section">
+    <div class="section-content">
+        <h2 class="section-title">Contacto</h2>
+
+        <div class="contact-info">
+            <p><i class="fas fa-map-marker-alt"></i> Carrera 37 #13-28, Bolivar, Samaniego</p>
+            <p><i class="fas fa-phone"></i> +57 3146130794</p>
+            <p><i class="fas fa-envelope"></i> Karelydiana@gmail.com</p>
+            <p><i class="fas fa-clock"></i> Lunes a Viernes: 8:00 AM - 4:0 PM</p>
+        </div>
+
+        <div class="contact-form">
+            <h3>Envíanos un mensaje</h3>
+            <form id="contactForm">
+                <div class="form-group">
+                    <label for="name">Nombre completo</label>
+                    <input type="text" id="name" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Correo electrónico</label>
+                    <input type="email" id="email" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="message">Mensaje</label>
+                    <textarea id="message" required></textarea>
+                </div>
+
+                <button type="submit" class="btn-submit">Enviar Mensaje</button>
+            </form>
+        </div>
+    </div>
+</section>
+
+<footer>
+    <p>© 2025 Cabellos de origen BOTANICOS - Todos los derechos reservados</p>
+</footer>
+
+<script>
+    // JavaScript para funcionalidad básica
+    document.addEventListener('DOMContentLoaded', function () {
+        // Agregar evento a los botones de añadir al carrito
+        const addToCartButtons = document.querySelectorAll('.add-to-cart');
+
+        addToCartButtons.forEach(button => {
+            button.addEventListener('click', function () {
+                const productName = this.parentElement.querySelector('.product-title').textContent;
+                alert(`Has añadido "${productName}" al carrito`);
+            });
+        });
+
+        // Navegación entre secciones
+        const navLinks = document.querySelectorAll('.nav-link');
+        const contentSections = document.querySelectorAll('.content-section');
+
+        navLinks.forEach(link => {
+            link.addEventListener('click', function (e) {
+                e.preventDefault();
+
+                // Obtener la sección a mostrar
+                const sectionId = this.getAttribute('data-section');
+
+                // Ocultar todas las secciones
+                contentSections.forEach(section => {
+                    section.classList.remove('active');
+                });
+
+                // Mostrar la sección seleccionada
+                document.getElementById(sectionId).classList.add('active');
+
+                // Actualizar enlace activo
+                navLinks.forEach(navLink => {
+                    navLink.classList.remove('active');
+                });
+                this.classList.add('active');
+
+                // Cerrar el menú responsive si está abierto
+                var navbar = document.getElementById("myNavbar");
+                if (navbar.className.includes("responsive")) {
+                    navbar.className = "navbar";
+                }
+            });
+        });
+
+        // Formulario de contacto
+        const contactForm = document.getElementById('contactForm');
+        if (contactForm) {
+            contactForm.addEventListener('submit', function (e) {
+                e.preventDefault();
+                alert('¡Gracias por tu mensaje! Te contactaremos pronto.');
+                contactForm.reset();
+            });
+        }
+    });
+
+    function toggleNavbar() {
+        var x = document.getElementById("myNavbar");
+        if (x.className === "navbar") {
+            x.className += " responsive";
+        } else {
+            x.className = "navbar";
+        }
+    }
+</script>
+</body>
+
+</html>
